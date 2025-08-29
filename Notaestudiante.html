@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nota del Estudiante</title>
+    <!-- TITULO: NOTA ESTUDIANTE APROBADO O REPROBADO
+     ENTRADA: NOTA ESTUDIANTE
+     SALIDA: APROBADO O REPROBADO
+     PROCESO: VERIFICAR EL NUMERO DE LA NOTA, INDICAR SI EL ESTUDIANTE ES APROBADO O REPROBADO-->
+</head>
+<body>
+    <h2>Verificar Nota del Estudiante</h2>
+    <label for="nota">Ingrese la nota:</label>
+    <input type="number" id="nota" min="0" max="100">
+    <button onclick="verificarNota()">Verificar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function verificarNota() {
+            const nota = parseFloat(document.getElementById('nota').value);
+            const resultado = document.getElementById('resultado');
+            if (isNaN(nota)) {
+                resultado.textContent = "Por favor, ingrese una nota válida.";
+            } else if (nota >= 50) {
+                resultado.textContent = "¡Aprobado!";
+            } else {
+                resultado.textContent = "Reprobado.";
+            }
+        }
+    </script>
+</body>
+</html>
